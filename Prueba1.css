@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RandomAPI</title>
+    <script src="https://cdn.jsdelivr.net/npm/@faker-js/faker@8.3.1/dist/faker.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(to bottom, #f0f0f0 0%, #e8e8e8 100%);
+            min-height: 100vh;
+        }
+
+        /* Header Navigation */
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            color: #5a5a5a;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #7a7a7a;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a.active {
+            color: #27ae60;
+        }
+
+        .nav-links a:hover {
+            color: #27ae60;
+        }
+
+        .sign-up-btn {
+            padding: 8px 20px;
+            border: 2px solid #d0d0d0;
+            border-radius: 4px;
+            background: transparent;
+            color: #7a7a7a;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .sign-up-btn:hover {
+            border-color: #27ae60;
+            color: #27ae60;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(to bottom, #fafafa 0%, #f0f0f0 100%);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #4a4a4a;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #7a7a7a;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-button {
+            background: #27ae60;
+            color: white;
+            padding: 15px 45px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+        }
+
+        .cta-button:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(39, 174, 96, 0.4);
+        }
+
+        /* Demo Section */
+        .demo-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .demo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .demo-title {
+            font-size: 36px;
+            color: #4a4a4a;
+            font-weight: 300;
+        }
+
+        .demo-controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        .demo-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid #d0d0d0;
+            border-radius: 4px;
+            color: #7a7a7a;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .demo-btn:hover {
+            border-color: #27ae60;
+            color: #27ae60;
+        }
+
+        .demo-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background: white;
+            border-radius: 8px;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Code Panel */
+        .code-panel {
+            background: #2d2d30;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px 0 0 8px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-x: auto;
+            max-height: 500px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .code-line {
+            display: flex;
+            min-height: 20px;
+        }
+
+        .line-number {
+            color: #858585;
+            margin-right: 20px;
+            user-select: none;
+            min-width: 30px;
+            text-align: right;
+        }
+
+        .code-content {
+            flex: 1;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .keyword {
+            color: #569cd6;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .function {
+            color: #dcdcaa;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .property {
+            color: #9cdcfe;
+        }
+
+        /* Result Panel */
+        .result-panel {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-header {
+            color: #7a7a7a;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .result-content {
+            flex: 1;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 20px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            color: #2d2d30;
+            overflow-y: auto;
+            max-height: 440px;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+        }
+
+        .result-json {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Footer Icons */
+        .footer-icons {
+            max-width: 1200px;
+            margin: 60px auto 40px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+        }
+
+        .icon-item {
+            text-align: center;
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .icon-label {
+            font-size: 18px;
+            color: #7a7a7a;
+            font-weight: 300;
+        }
+
+        /* Cards Section */
+        .cards-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+        }
+
+        .user-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .user-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .info-row {
+            display: flex;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            flex: 0 0 120px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            flex: 1;
+            font-size: 14px;
+            color: #2d2d30;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #e8f5e9;
+            color: #27ae60;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .rating-badge {
+            background: #fff9e6;
+            color: #f39c12;
+        }
+
+        @media (max-width: 1024px) {
+            .demo-content {
+                grid-template-columns: 1fr;
+            }
+
+            .code-panel {
+                border-radius: 8px 8px 0 0;
+            }
+
+            .result-panel {
+                border-radius: 0 0 8px 8px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .demo-controls {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .demo-btn {
+                width: 100%;
+            }
+
+            .cards-section {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-icons {
+                flex-direction: column;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">RandomAPI</div>
+            <div class="nav-links">
+                <a href="#" class="active">Home</a>
+                <a href="#">Pricing</a>
+                <a href="#">Documentation</a>
+                <a href="#">Blog</a>
+                <a href="#">Login</a>
+                <button class="sign-up-btn">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Simplify your testing</h1>
+        <p>Easily generate fake data for populating your<br>mockups and testing your applications</p>
+        <button class="cta-button">Sign up for free!</button>
+    </section>
+
+    <!-- Demo Section -->
+    <div class="demo-container">
+        <div class="demo-header">
+            <h2 class="demo-title">Try it out!</h2>
+            <div class="demo-controls">
+                <button class="demo-btn" onclick="generateNewExample()">Show New Example</button>
+                <button class="demo-btn" onclick="generateResult()">Generate Result</button>
+            </div>
+        </div>
+
+        <div class="demo-content">
+            <!-- Code Panel -->
+            <div class="code-panel">
+                <div class="code-line">
+                    <span class="line-number">1</span>
+                    <span class="code-content"><span class="comment">// Geocaching API demo from http://blog.randomapi.com/geocaching-api-demo/</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">2</span>
+                    <span class="code-content"><span class="keyword">var</span> faker = <span class="function">require</span>(<span class="string">'faker'</span>); <span class="comment">// Faker.js library</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">3</span>
+                    <span class="code-content"><span class="keyword">var</span> moment = <span class="function">require</span>(<span class="string">'moment'</span>);</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">4</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">5</span>
+                    <span class="code-content">api.<span class="property">name</span> = <span class="function">trailname</span>();</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">6</span>
+                    <span class="code-content">api.<span class="property">username</span> = faker.internet.<span class="function">userName</span>();</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">7</span>
+                    <span class="code-content">api.<span class="property">rating</span> = <span class="function">random.numeric</span>(<span class="number">0</span>, <span class="number">50</span>) / <span class="number">10</span>;</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">8</span>
+                    <span class="code-content">api.<span class="property">favorites</span> = Math.<span class="function">ceil</span>(api.rating * <span class="function">random.numeric</span>(<span class="number">1</span>, <span class="number">15</span>));</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">9</span>
+                    <span class="code-content">api.<span class="property">visits</span> = api.favorites * <span class="function">random.numeric</span>(<span class="number">1</span>, <span class="number">15</span>);</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">10</span>
+                    <span class="code-content">api.<span class="property">difficulty</span> = <span class="function">random.numeric</span>(<span class="number">1</span>, <span class="number">5</span>);</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">11</span>
+                    <span class="code-content">api.<span class="property">terrain</span> = <span class="function">random.numeric</span>(<span class="number">1</span>, <span class="number">5</span>);</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">12</span>
+                    <span class="code-content">api.<span class="property">size</span> = <span class="function">list</span>([<span class="string">'mini'</span>, <span class="string">'small'</span>, <span class="string">'medium'</span>, <span class="string">'big'</span>, <span class="string">'large'</span>]);</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">13</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">14</span>
+                    <span class="code-content"><span class="comment">// Created 30 - 900 days ago</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">15</span>
+                    <span class="code-content"><span class="keyword">var</span> created = <span class="function">timestamp</span>() - <span class="number">86400</span> * <span class="function">random.numeric</span>(<span class="number">30</span>, <span class="number">900</span>);</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">16</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">17</span>
+                    <span class="code-content"><span class="comment">// Moment accepts timestamps in milliseconds</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">18</span>
+                    <span class="code-content">api.<span class="property">created</span> = <span class="function">moment</span>(created * <span class="number">1000</span>).<span class="function">format</span>(<span class="string">'LL'</span>);</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">19</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">20</span>
+                    <span class="code-content"><span class="comment">// Updated date will be before the present but after the creation date</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">21</span>
+                    <span class="code-content"><span class="keyword">var</span> updated = created + <span class="function">random.numeric</span>(<span class="number">0</span>, <span class="function">timestamp</span>() - created);</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">22</span>
+                    <span class="code-content">api.<span class="property">updated</span> = <span class="function">moment</span>(updated * <span class="number">1000</span>).<span class="function">format</span>(<span class="string">'LL'</span>);</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">23</span>
+                    <span class="code-content"></span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">24</span>
+                    <span class="code-content">api.<span class="property">coords</span> = <span class="function">random.numeric</span>(-<span class="number">90</span>, <span class="number">90</span>) + <span class="string">' '</span> + <span class="function">random.numeric</span>(-<span class="number">180</span>, <span class="number">180</span>);</span>
+                </div>
+            </div>
+
+            <!-- Result Panel -->
+            <div class="result-panel">
+                <div class="result-header">Generated Result:</div>
+                <div class="result-content" id="resultContent">
+                    <div style="color: #999; text-align: center; padding: 40px 20px; font-size: 14px;">
+                        Press "GENERATE RESULT" to execute the code
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Icons -->
+    <div class="footer-icons">
+        <div class="icon-item">
+            <div class="icon-circle">
+                <svg width="50" height="50" viewBox="0 0 50 50" fill="none">
+                    <path d="M25 2L2 14.5V27.5L25 40L48 27.5V14.5L25 2Z" fill="#8CC84B"/>
+                    <text x="50%" y="55%" text-anchor="middle" fill="white" font-size="16" font-family="Arial" font-weight="bold">JS</text>
+                </svg>
+            </div>
+            <div class="icon-label">Simple</div>
+        </div>
+        <div class="icon-item">
+            <div class="icon-circle">
+                <svg width="50" height="50" viewBox="0 0 50 50">
+                    <circle cx="25" cy="15" r="8" fill="#f39c12"/>
+                    <path d="M40 25 L25 35 L10 25" stroke="#f39c12" stroke-width="3" fill="none"/>
+                    <circle cx="25" cy="35" r="5" fill="#f39c12"/>
+                </svg>
+            </div>
+            <div class="icon-label">Fast</div>
+        </div>
+        <div class="icon-item">
+            <div class="icon-circle">
+                <svg width="50" height="50" viewBox="0 0 50 50">
+                    <text x="50%" y="58%" text-anchor="middle" fill="#27ae60" font-size="32" font-weight="bold">$</text>
+                </svg>
+            </div>
+            <div class="icon-label">Free</div>
+        </div>
+    </div>
+
+    <!-- Cards Section -->
+    <div class="cards-section" id="cardsSection"></div>
+
+    <script>
+        const { faker } = window;
+
+        function trailname() {
+            const adjectives = ['Hidden', 'Secret', 'Ancient', 'Mystic', 'Wild', 'Lost', 'Golden', 'Silver', 'Crystal', 'Emerald', 'Dark', 'Bright'];
+            const nouns = ['Path', 'Trail', 'Cave', 'Falls', 'Creek', 'Ridge', 'Peak', 'Valley', 'Grove', 'Canyon'];
+            return `${adjectives[Math.floor(Math.random() * adjectives.length)]} ${nouns[Math.floor(Math.random() * nouns.length)]}`;
+        }
+
+        function generateGeocacheItem() {
+            const rating = (Math.floor(Math.random() * 51) / 10).toFixed(1);
+            const favorites = Math.ceil(parseFloat(rating) * (Math.floor(Math.random() * 15) + 1));
+            const visits = favorites * (Math.floor(Math.random() * 15) + 1);
+            const difficulty = Math.floor(Math.random() * 5) + 1;
+            const terrain = Math.floor(Math.random() * 5) + 1;
+            const sizes = ['mini', 'small', 'medium', 'big', 'large'];
+            const size = sizes[Math.floor(Math.random() * sizes.length)];
+            
+            const now = Math.floor(Date.now() / 1000);
+            const daysAgo = Math.floor(Math.random() * 870) + 30;
+            const created = now - (daysAgo * 86400);
+            const updated = created + Math.floor(Math.random() * (now - created));
+            
+            const lat = (Math.random() * 180 - 90).toFixed(4);
+            const lng = (Math.random() * 360 - 180).toFixed(4);
+
+            return {
+                name: trailname(),
+                username: faker.internet.userName(),
+                rating: parseFloat(rating),
+                favorites: favorites,
+                visits: visits,
+                difficulty: difficulty,
+                terrain: terrain,
+                size: size,
+                created: moment(created * 1000).format('LL'),
+                updated: moment(updated * 1000).format('LL'),
+                coords: `${lat} ${lng}`
+            };
+        }
+
+        function generateResult() {
+            try {
+                const data = generateGeocacheItem();
+                const resultContent = document.getElementById('resultContent');
+                resultContent.innerHTML = '<pre class="result-json">' + JSON.stringify(data, null, 2) + '</pre>';
+                displayCards();
+            } catch (error) {
+                const resultContent = document.getElementById('resultContent');
+                resultContent.innerHTML = '<div class="error-message">Error: ' + error.message + '</div>';
+            }
+        }
+
+        function generateNewExample() {
+            generateResult();
+        }
+
+        function displayCards() {
+            const cardsSection = document.getElementById('cardsSection');
+            cardsSection.innerHTML = '';
+            
+            for (let i = 0; i < 2; i++) {
+                const data = generateGeocacheItem();
+                const card = createCard(data);
+                cardsSection.appendChild(card);
+            }
+        }
+
+        function createCard(data) {
+            const card = document.createElement('div');
+            card.className = 'user-card';
+            
+            card.innerHTML = `
+                <div class="card-header">
+                    <div class="card-title">${data.name}</div>
+                    <div class="card-subtitle">@${data.username}</div>
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <div class="info-label">Name</div>
+                        <div class="info-value">"${data.name}"</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Username</div>
+                        <div class="info-value">"${data.username}"</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Rating</div>
+                        <div class="info-value">
+                            <span class="badge rating-badge">⭐ ${data.rating}</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Favorites</div>
+                        <div class="info-value">${data.favorites}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Visits</div>
+                        <div class="info-value">${data.visits}</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Difficulty</div>
+                        <div class="info-value">${data.difficulty}/5</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Terrain</div>
+                        <div class="info-value">${data.terrain}/5</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Size</div>
+                        <div class="info-value">
+                            <span class="badge">${data.size}</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Created</div>
+                        <div class="info-value">"${data.created}"</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Updated</div>
+                        <div class="info-value">"${data.updated}"</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Coordinates</div>
+                        <div class="info-value">"${data.coords}"</div>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        window.addEventListener('load', () => {
+            generateResult();
+        });
+    </script>
+</body>
+</html>
